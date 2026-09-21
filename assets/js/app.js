@@ -355,6 +355,19 @@
       montarGrilla(box, lista, cat);
     });
 
+    /* ================= COLAGE DE CATEGORÍA (portada) =================
+       4 equipos al azar (distintos entre sí) por categoría, recalculado en
+       cada carga de la página para que no sea siempre la misma camiseta. */
+    $$('[data-colage]').forEach(function (box) {
+      var cat = box.dataset.colage;
+      var equiposCat = CAT.equipos.filter(function (e) { return modelosDe(e, cat).length > 0; });
+      var elegidos = equiposCat
+        .slice().sort(function () { return 0.5 - Math.random(); })
+        .slice(0, 4)
+        .map(function (e) { return modelosDe(e, cat)[0]; });
+      box.innerHTML = elegidos.map(function (p) { return foto(p, 1, '', '110px'); }).join('');
+    });
+
     /* ================= CATÁLOGO ================= */
     var rejilla = document.getElementById('catalogo-grid');
     if (rejilla) {
