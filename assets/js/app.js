@@ -365,7 +365,9 @@
         .slice().sort(function () { return 0.5 - Math.random(); })
         .slice(0, 4)
         .map(function (e) { return modelosDe(e, cat)[0]; });
-      box.innerHTML = elegidos.map(function (p) { return foto(p, 1, '', '110px'); }).join('');
+      box.innerHTML = elegidos.map(function (p) {
+        return '<span class="ccard-colage-cell">' + foto(p, 1, '', '110px') + '</span>';
+      }).join('');
     });
 
     /* ================= CATÁLOGO ================= */
