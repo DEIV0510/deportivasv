@@ -204,18 +204,12 @@
         '</picture>';
     }
 
-    function tarjetaEquipo(e, i, cat) {
-      var n = modelosDe(e, cat).length;
+    function tarjetaEquipo(e, i) {
       var marca = tieneEscudo(e.id)
-        ? '<span class="tcard-escudo">' + escudoImg(e.id, e.n, 64) + '</span>'
+        ? '<span class="tcard-escudo">' + escudoImg(e.id, e.n, 68) + '</span>'
         : '<span class="tcard-mark" aria-hidden="true">' + esc(e.s) + '</span>';
-      return '<button type="button" class="tcard reveal" data-eq="' + i + '"' +
-             ' style="--c1:' + e.c[0] + ';--c2:' + e.c[1] + ';--c3:' + e.c[2] + '"' +
-             ' aria-expanded="false">' +
-             marca +
-             '<b>' + esc(e.n) + '</b>' +
-             '<i>' + (n ? n + (n === 1 ? ' modelo' : ' modelos') : 'Bajo pedido') + '</i>' +
-             '<span class="tcard-go" aria-hidden="true">+</span></button>';
+      return '<button type="button" class="tcard reveal" data-eq="' + i + '" data-id="' + e.id + '"' +
+             ' aria-expanded="false">' + marca + '<b>' + esc(e.n) + '</b></button>';
     }
 
     function panelEquipo(e, cat) {
@@ -234,8 +228,8 @@
       return '<div class="tpanel" role="region" aria-label="Camisetas de ' + esc(e.n) + '">' +
         '<div class="tpanel-in">' +
           '<div class="tpanel-hd">' +
-            '<span class="tpanel-mark" style="--c1:' + e.c[0] + ';--c2:' + e.c[1] + ';--c3:' + e.c[2] + '">' +
-              (tieneEscudo(e.id) ? escudoImg(e.id, e.n, 44) : '<span aria-hidden="true">' + esc(e.s) + '</span>') +
+            '<span class="tpanel-mark">' +
+              (tieneEscudo(e.id) ? escudoImg(e.id, e.n, 56) : '<span aria-hidden="true">' + esc(e.s) + '</span>') +
             '</span>' +
             '<div class="tpanel-tt">' +
               '<p class="kicker">' + (e.tipo === 'seleccion' ? 'SELECCIÓN' : 'CLUB') + '</p>' +
@@ -266,7 +260,7 @@
     }
 
     function montarGrilla(box, lista, cat) {
-      box.innerHTML = lista.map(function (e, i) { return tarjetaEquipo(e, i, cat); }).join('');
+      box.innerHTML = lista.map(tarjetaEquipo).join('');
       var tarjetas = $$('.tcard', box);
       var abierto = null;
       var cols0 = columnas(box);
@@ -342,33 +336,28 @@
       var tipo = box.dataset.equipos;
       var cat = box.dataset.cat || null;
       var lista = CAT.equipos.filter(function (e) {
-        // Sin categoría, un equipo con 0 modelos igual se muestra ("bajo pedido").
-        // Con categoría (portada de Retro/Shorts) se oculta: no tiene sentido
-        // ofrecer un equipo que no tiene nada publicado en esa categoría.
+        // Con categoría (páginas de Retro/Shorts) se oculta el equipo que no
+        // tiene nada publicado en ella; sin categoría se muestran todos.
         return (tipo === 'todos' || e.tipo === tipo) && (!cat || modelosDe(e, cat).length > 0);
       });
-      var tope = parseInt(box.dataset.limite, 10);
-      if (tope > 0) {
-        lista = lista.slice().sort(function (a, b) { return modelosDe(b, cat).length - modelosDe(a, cat).length; }).slice(0, tope);
-        lista.sort(function (a, b) { return a.n.localeCompare(b.n, 'es'); });
+      // «populares»: primero los equipos con más modelos (la portada).
+      if (box.dataset.orden === 'populares') {
+        lista = lista.slice().sort(function (a, b) {
+          return modelosDe(b, cat).length - modelosDe(a, cat).length || a.n.localeCompare(b.n, 'es');
+        });
       }
       montarGrilla(box, lista, cat);
     });
 
-    /* ================= COLAGE DE CATEGORÍA (portada) =================
-       4 equipos al azar (distintos entre sí) por categoría, recalculado en
-       cada carga de la página para que no sea siempre la misma camiseta. */
-    $$('[data-colage]').forEach(function (box) {
-      var cat = box.dataset.colage;
-      var equiposCat = CAT.equipos.filter(function (e) { return modelosDe(e, cat).length > 0; });
-      var elegidos = equiposCat
-        .slice().sort(function () { return 0.5 - Math.random(); })
-        .slice(0, 4)
-        .map(function (e) { return modelosDe(e, cat)[0]; });
-      box.innerHTML = elegidos.map(function (p) {
-        return '<span class="ccard-colage-cell">' + foto(p, 1, '', '110px') + '</span>';
-      }).join('');
-    });
+    /* Al volver desde una ficha (index.html?equipo=<id>) se abre ese equipo. */
+    var equipoUrl = new URLSearchParams(location.search).get('equipo');
+    if (equipoUrl) {
+      var tarjetaUrl = $$('.tcard').filter(function (t) { return t.dataset.id === equipoUrl; })[0];
+      if (tarjetaUrl) {
+        tarjetaUrl.click();
+        setTimeout(function () { tarjetaUrl.scrollIntoView({ block: 'start' }); }, 80);
+      }
+    }
 
     /* ================= CATÁLOGO ================= */
     var rejilla = document.getElementById('catalogo-grid');
@@ -500,23 +489,74 @@
         });
       });
 
-      // Talla escogida: se añade al mensaje de WhatsApp
+      // Compra: la talla es obligatoria; nombre y dorsal son opcionales y se
+      // confirman antes de habilitar el botón. Sin JS el enlace ya funciona.
       var pedir = document.getElementById('pdp-pedir');
-      var base = pedir ? pedir.dataset.msg : '';
-      var talla = '';
-      $$('.talla').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var mismo = b.classList.contains('is-on');
-          $$('.talla').forEach(function (o) { o.classList.remove('is-on'); });
-          if (!mismo) { b.classList.add('is-on'); talla = b.dataset.talla; }
-          else talla = '';
-          if (pedir) {
-            pedir.href = WA + encodeURIComponent(
-              base + (talla ? ' Talla ' + talla + '.' : '') + ' ¿Está disponible?'
-            );
+      if (pedir) {
+        var base = pedir.dataset.msg;
+        var ayuda = document.getElementById('pdp-ayuda');
+        var persOn = document.getElementById('pers-on');
+        var persCampos = document.getElementById('pers-campos');
+        var persNom = document.getElementById('pers-nombre');
+        var persNum = document.getElementById('pers-num');
+        var persOk = document.getElementById('pers-ok');
+        var talla = '';
+
+        var actualizar = function () {
+          var pers = !!(persOn && persOn.checked);
+          var nom = pers ? persNom.value.trim().replace(/\s+/g, ' ').toUpperCase() : '';
+          var num = pers ? persNum.value : '';
+          var falta = !talla ? 'Selecciona una talla para continuar.'
+            : pers && !nom && !num ? 'Escribe el nombre o el dorsal.'
+            : pers && !persOk.checked ? 'Confirma la ortografía para continuar.'
+            : '';
+          if (ayuda) ayuda.textContent = falta;
+          if (falta) {
+            pedir.removeAttribute('href');
+            pedir.setAttribute('aria-disabled', 'true');
+            return;
           }
+          var partes = [];
+          if (nom) partes.push('nombre ' + nom);
+          if (num) partes.push('dorsal ' + num);
+          pedir.href = WA + encodeURIComponent(
+            base + ' Talla ' + talla + '.' +
+            (partes.length ? ' Personalización: ' + partes.join(', ') + '.' : '') +
+            ' ¿Está disponible?'
+          );
+          pedir.removeAttribute('aria-disabled');
+        };
+
+        $$('.talla').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var mismo = b.classList.contains('is-on');
+            $$('.talla').forEach(function (o) { o.classList.remove('is-on'); });
+            talla = mismo ? '' : b.dataset.talla;
+            if (!mismo) b.classList.add('is-on');
+            actualizar();
+          });
         });
-      });
+
+        if (persOn) {
+          persOn.addEventListener('change', function () {
+            persCampos.hidden = !persOn.checked;
+            actualizar();
+          });
+          // Si cambia el texto hay que volver a confirmarlo.
+          persNom.addEventListener('input', function () {
+            persNom.value = persNom.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]/g, '');
+            persOk.checked = false;
+            actualizar();
+          });
+          persNum.addEventListener('input', function () {
+            persNum.value = persNum.value.replace(/\D/g, '').slice(0, 2);
+            persOk.checked = false;
+            actualizar();
+          });
+          persOk.addEventListener('change', actualizar);
+        }
+        actualizar();
+      }
     }
 
     /* ---------- Rastrear pedido -> WhatsApp ---------- */

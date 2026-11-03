@@ -502,49 +502,49 @@ ${lista.map((o) => `      <article class="pcard reveal">
       ? `Pantaloneta de fútbol de ${e.n}${p.t ? `, temporada ${p.t}` : ''}${p.v ? `, versión ${p.v.toLowerCase()}` : ''}. Versión jugador.`
       : `Camiseta retro de ${e.n}${p.t ? `, temporada ${p.t}` : ''}${p.v && p.v !== 'Retro' ? `, versión ${p.v.toLowerCase()}` : ''}.`;
 
-    const main = `<nav class="crumbs" aria-label="Ruta">
+    const main = `<div class="volver">
   <div class="wrap">
-    <a href="../index.html">Inicio</a> <span>/</span>
-    <a href="../catalogo.html">Catálogo</a> <span>/</span>
-    <a href="../catalogo.html?eq=${e.id}">${esc(e.n)}</a> <span>/</span>
-    <b>${esc(nom)}</b>
+    <a class="volver-a" href="../index.html?equipo=${e.id}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Volver a ${esc(e.n)}</a>
   </div>
-</nav>
+</div>
 
 <section class="pdp">
   <div class="wrap pdp-in">
     ${galeria(p)}
 
     <div class="pdp-compra">
-      <p class="pdp-marca">${esc(e.n)}</p>
-      <h1 class="pdp-tt">${esc(tituloLargo(p))}</h1>
-      <p class="pdp-vendedor">Vendido y entregado por <b>TiendaDeportivaSV</b> · Villavicencio</p>
-
-      <p class="pdp-precio">Consultar precio</p>
-      <p class="pdp-nota">Te confirmamos precio y disponibilidad por WhatsApp.</p>
+      <p class="pdp-marca">${prenda(p)} ${esShort(p) ? 'versión jugador' : 'retro'}</p>
+      <h1 class="pdp-tt">${esc(nom)}</h1>
+      <p class="pdp-estado">Precio y disponibilidad por WhatsApp</p>
 
       <div class="pdp-tallas">
         <div class="pdp-tallas-hd">
-          <span>TALLA</span>
+          <span>TALLAS</span>
           <a href="../tallas.html">Ver tabla de tallas</a>
         </div>
         <div class="tallas-grid" role="group" aria-label="Escoge tu talla">
           ${TALLAS.map((t) => `<button type="button" class="talla" data-talla="${t}">${t}</button>`).join('\n          ')}
         </div>
-        <small>Escoge una talla y la incluimos en el mensaje. Confirmamos existencias al escribirnos.</small>
       </div>
+${esShort(p) ? '' : `
+      <div class="pdp-pers">
+        <label class="pdp-check"><input type="checkbox" id="pers-on"><span>Personalizar nombre y dorsal</span></label>
+        <div id="pers-campos" hidden>
+          <div class="pdp-campos">
+            <label>NOMBRE<input id="pers-nombre" type="text" maxlength="14" placeholder="EJ. OSCAR" autocomplete="off" spellcheck="false"></label>
+            <label>DORSAL<input id="pers-num" type="text" inputmode="numeric" maxlength="2" placeholder="EJ. 10" autocomplete="off"></label>
+          </div>
+          <label class="pdp-confirma"><input type="checkbox" id="pers-ok"><span>Confirmo que revisé la ortografía del nombre y el número del dorsal. Entiendo que se imprimirán exactamente como los escribí.</span></label>
+        </div>
+      </div>
+`}
+      <p class="pdp-ayuda" id="pdp-ayuda" aria-live="polite"></p>
 
       <a class="btn btn-wa btn-lg btn-block pdp-cta" id="pdp-pedir"
          data-msg="${esc(msg)}" href="${wa(msg + ' ¿Está disponible?')}" target="_blank" rel="noopener">
         ${CTA_WA}PEDIR POR WHATSAPP
       </a>
-      <a class="btn btn-line btn-block" href="${wa(`Hola, ¿tienen más fotos o detalles de: ${prenda(p)} ${nom}?`)}" target="_blank" rel="noopener">PEDIR MÁS FOTOS</a>
-
-      <ul class="pdp-plus">
-        <li>Atención por WhatsApp</li>
-        <li>Entrega inmediata en referencias disponibles</li>
-        <li>También trabajamos bajo pedido</li>
-      </ul>
+      <a class="pdp-mas" href="${wa(`Hola, ¿tienen más fotos o detalles de: ${prenda(p)} ${nom}?`)}" target="_blank" rel="noopener">Pedir más fotos</a>
     </div>
   </div>
 </section>

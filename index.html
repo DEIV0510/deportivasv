@@ -30,7 +30,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/logo-sv-lockup-dark-560.png" fetchpriority="high">
-<link rel="preload" as="image" href="assets/img/chelsea-retro-600.avif" imagesrcset="assets/img/chelsea-retro-340.avif 340w, assets/img/chelsea-retro-600.avif 600w" imagesizes="(min-width:920px) 520px, 92vw" type="image/avif" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- CSS crítico: el loader y la barra pintan sin esperar a la hoja externa -->
@@ -65,7 +64,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 
 <div id="loader" role="status" aria-label="Cargando TiendaDeportivaSV">
   <div>
@@ -121,94 +120,23 @@
 
 <main id="main">
 
-<!-- ===== PORTADA ===== -->
-<section class="hero">
-  <div class="wrap hero-in">
-    <div>
-      <p class="kicker">TIENDA VIRTUAL · VILLAVICENCIO, COLOMBIA</p>
-      <h1>FÚTBOL.<br>DEPORTE.<br>LIFESTYLE.</h1>
-      <p class="lead">Camisetas, shorts, hoodies y más.</p>
-      <div class="hero-cta">
-        <a class="btn btn-wa btn-lg" href="https://wa.me/573146430972?text=Hola%2C%20quiero%20conocer%20los%20productos%20disponibles%20de%20TiendaDeportivaSV." target="_blank" rel="noopener">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.05-.2-.31a8.22 8.22 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.12-1.47-.72-1.69-.81s-.39-.12-.56.13-.64.8-.79.97-.29.19-.54.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25-.01-.38.11-.5s.25-.29.37-.44.17-.25.25-.42a.46.46 0 0 0-.02-.44c-.06-.12-.56-1.35-.76-1.85s-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31 2.78 2.78 0 0 0-.87 2.07c0 1.22.89 2.4 1.02 2.57s1.76 2.68 4.26 3.76c.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18s.21-1.09.15-1.19-.23-.19-.48-.31"/></svg>
-          COMPRAR POR WHATSAPP
-        </a>
-        <a class="btn btn-line btn-lg" href="catalogo.html">VER CATÁLOGO</a>
-      </div>
-      <ul class="hero-facts">
-        <li>Entrega inmediata</li>
-        <li>Bajo pedido</li>
-        <li>Atención por WhatsApp</li>
-      </ul>
-    </div>
-
-    <figure class="hero-fig">
-      <picture>
-        <source type="image/avif" srcset="assets/img/chelsea-retro-340.avif 340w, assets/img/chelsea-retro-600.avif 600w" sizes="(min-width:920px) 520px, 92vw">
-        <source type="image/webp" srcset="assets/img/chelsea-retro-340.webp 340w, assets/img/chelsea-retro-600.webp 600w" sizes="(min-width:920px) 520px, 92vw">
-        <img src="assets/img/chelsea-retro-600.webp" width="597" height="887" fetchpriority="high" decoding="async"
-             alt="Camiseta retro del Chelsea en color negro con detalles azules y cuello gris, marca Nike, disponible en TiendaDeportivaSV">
-      </picture>
-      <figcaption>RETRO · CHELSEA</figcaption>
-    </figure>
+<!-- ===== PORTADA: escoge tu equipo ===== -->
+<section class="portada">
+  <div class="wrap">
+    <p class="kicker">CAMISETAS RETRO · PANTALONETAS</p>
+    <h1>Escoge tu equipo</h1>
+    <p class="lead">Toca tu equipo, elige talla y pide por WhatsApp.</p>
   </div>
 </section>
 
-<!-- ===== EMPIEZA POR AQUÍ (categorías) ===== -->
-<section class="sec" id="categorias">
+<!-- ===== EQUIPOS ===== -->
+<section class="sec sec-grey equipos" id="equipos">
   <div class="wrap">
-    <header class="sec-hd reveal">
-      <p class="kicker">EMPIEZA POR AQUÍ</p>
-      <h2>¿QUÉ ESTÁS BUSCANDO?</h2>
-    </header>
-    <div class="cgrid">
-      <a class="ccard reveal" href="bajo-pedido.html">
-        <span class="ccard-foto">
-          <span class="ccard-colage" data-colage="retro"></span>
-        </span>
-        <span class="ccard-bd">
-          <span>
-            <b>Retro</b>
-            <i><span data-cuenta="retro">…</span> camisetas de colección</i>
-          </span>
-          <span class="ccard-go" aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="ccard reveal" href="shorts.html">
-        <span class="ccard-foto">
-          <span class="ccard-colage" data-colage="shorts"></span>
-        </span>
-        <span class="ccard-bd">
-          <span>
-            <b>Shorts</b>
-            <i><span data-cuenta="shorts">…</span> pantalonetas de temporada</i>
-          </span>
-          <span class="ccard-go" aria-hidden="true">→</span>
-        </span>
-      </a>
-      <!-- Sin fotos reales todavía: en vez de un catálogo vacío o inventado,
-           la tarjeta lleva a WhatsApp para anotar el interés. -->
-      <a class="ccard ccard-proximo reveal" href="https://wa.me/573146430972?text=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20tengan%20camisetas%20de%20la%20temporada%20actual%20disponibles." target="_blank" rel="noopener">
-        <span class="ccard-foto ccard-foto-proximo" aria-hidden="true"><span>PRÓXIMAMENTE</span></span>
-        <span class="ccard-bd">
-          <span>
-            <b>Actuales</b>
-            <i>Avísenme cuando lleguen</i>
-          </span>
-          <span class="ccard-go" aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="ccard ccard-proximo reveal" href="https://wa.me/573146430972?text=Hola%2C%20quiero%20que%20me%20avisen%20cuando%20tengan%20chaquetas%20disponibles." target="_blank" rel="noopener">
-        <span class="ccard-foto ccard-foto-proximo" aria-hidden="true"><span>PRÓXIMAMENTE</span></span>
-        <span class="ccard-bd">
-          <span>
-            <b>Chaquetas</b>
-            <i>Avísenme cuando lleguen</i>
-          </span>
-          <span class="ccard-go" aria-hidden="true">→</span>
-        </span>
-      </a>
-    </div>
+    <h2 class="eq-tt">SELECCIONES</h2>
+    <div class="tgrid" data-equipos="seleccion" data-orden="populares"></div>
+
+    <h2 class="eq-tt">CLUBES</h2>
+    <div class="tgrid" data-equipos="club" data-orden="populares"></div>
   </div>
 </section>
 
@@ -313,23 +241,6 @@
       </article>
 
     </div>
-  </div>
-</section>
-
-<!-- ===== BAJO PEDIDO (adelanto) ===== -->
-<section class="sec">
-  <div class="wrap">
-    <header class="sec-hd sec-hd-row reveal">
-      <div>
-        <p class="kicker">RETRO · BAJO PEDIDO</p>
-        <h2>ESCOGE TU EQUIPO</h2>
-      </div>
-      <a class="link-more" href="bajo-pedido.html">Ver todos los equipos →</a>
-    </header>
-    <p class="lead reveal" style="margin-bottom:26px;max-width:62ch">Toca un equipo y se despliegan sus camisetas.
-      Tenemos <b data-cuenta="retro">…</b> camisetas retro de <b data-cuenta="equipos">…</b> equipos.</p>
-
-    <div class="tgrid" data-equipos="todos" data-limite="12"></div>
   </div>
 </section>
 

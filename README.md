@@ -28,7 +28,7 @@ Abre http://localhost:5260
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Portada: hero, lo más buscado, equipos, modalidades, destacados, confianza, redes |
+| `index.html` | Portada: banda negra + escudos de equipos (selecciones y clubes, los de más modelos primero), lo más buscado, modalidades, destacados, confianza, redes |
 | `catalogo.html` | Catálogo completo con buscador, selector de equipo, filtros y "Ver más" |
 | `bajo-pedido.html` | Escoge un equipo y se despliegan sus camisetas |
 | `tallas.html` | Tabla de tallas orientativa y cómo medir |
@@ -40,10 +40,15 @@ El catálogo, las grillas de equipos y las fichas **se generan solos** desde
 
 ### Ficha de producto
 
-Tocar un producto ya **no abre WhatsApp directamente**: lleva a su ficha, con migas de pan,
-galería (frente y espalda), nombre, vendedor, precio, selector de talla, detalles, chips para
-seguir buscando y modelos relacionados. WhatsApp se abre desde ahí, y **la talla escogida se
-incluye en el mensaje**.
+Tocar un producto ya **no abre WhatsApp directamente**: lleva a su ficha, con el botón
+«Volver a <equipo>» (abre `index.html?equipo=<id>`, que despliega ese equipo), galería (frente
+y espalda), nombre, selector de talla, detalles y modelos relacionados.
+
+El botón de WhatsApp **empieza apagado: pide escoger talla**. En las camisetas hay además
+«Personalizar nombre y dorsal» (opcional): se escriben, se confirma la ortografía y recién ahí
+se habilita; el mensaje lleva la talla y la personalización. Las pantalonetas no la muestran.
+La lógica está en `app.js` (sección «Ficha de producto») y la plantilla en `build-pages.js`.
+Si la tienda no ofrece personalización, se quita el bloque `.pdp-pers` de la plantilla.
 
 Cada ficha es una página real: se puede compartir por WhatsApp o Instagram, el botón atrás
 funciona y Google la indexa (las 205 están en el `sitemap.xml`).
@@ -108,7 +113,7 @@ Cómo se mantiene rápido a pesar de eso:
 
 - Imágenes en AVIF con respaldo WebP: `340w`/`600w` para tarjetas y una grande cuadrada
   de hasta 1600 px para el visor de la ficha, con `sizes` reales y calidad al máximo.
-- Foto del hero con `preload` + `imagesrcset` + `fetchpriority="high"`; el resto con `loading="lazy"`.
+- La portada ya no lleva foto grande: solo el logo en la ruta crítica; los escudos y las fotos van con `loading="lazy"`.
 - Videos con `preload="none"` y póster de marca: no descargan un solo byte hasta que se pulsa play.
 - CSS crítico en línea; los scripts con `defer` y sin dependencias.
 - Pantalla de carga con mínimo 0,5 s y tope duro de 1,1 s.
@@ -132,7 +137,7 @@ Si cambias el logo, regenera todo con `node build-logo.js`.
 
 ## Escudos de equipo
 
-Las tarjetas de "Bajo pedido" (y el adelanto de la portada) muestran el **escudo oficial**
+Las tarjetas de equipo (la portada, "Bajo pedido" y "Shorts") muestran el **escudo oficial**
 de cada equipo en vez del monograma de colores. Son marcas de terceros — se usan aquí por
 decisión explícita del cliente, no por defecto: el sitio empezó sin ellas, solo con colores
 + iniciales, precisamente para no usar marcas oficiales en una tienda de camisetas no
@@ -167,7 +172,7 @@ Para publicarlos hay dos sitios:
 - **Catálogo y paneles de equipo** → en `assets/js/app.js`, el texto `Consultar precio`
   dentro de `tarjetaProducto()` y `tarjetaModelo()`. Si los precios varían por producto,
   añade un campo `precio` en `build-catalogo.js` y léelo aquí.
-- **Fichas de producto** → en `build-pages.js`, el `<p class="pdp-precio">` de
+- **Fichas de producto** → en `build-pages.js`, el `<p class="pdp-estado">` de
   `fichaProducto()`. Ahí también está el selector de tallas (`TALLAS`).
 - **Portada** → los cuatro `<p class="pcard-price">` de `index.html`.
 
@@ -265,12 +270,12 @@ Si solo cambias nombres, colores o siglas, **no hace falta reprocesar las fotos*
 node build-catalogo.js --solo-datos
 ```
 
-**No se usan escudos ni logos de terceros:** cada equipo se identifica con sus colores y sus
-iniciales (`SIGLAS` en el script).
+Los escudos oficiales se generan aparte (ver «Escudos de equipo»); `SIGLAS` solo se usa como
+respaldo (iniciales en un círculo gris) si un equipo no tiene escudo.
 
 ### 5. Fotos de la portada
 
-`build-images.js` es solo para las fotos que salen en la portada (hero y destacados). Tiene
+`build-images.js` es solo para las fotos de la portada (lo más buscado y destacados). Tiene
 dos listas: `MAP` para las verticales contra la pared y `CUADRADAS` para las recortadas sobre
 blanco. Pon el archivo en la que corresponda y ejecuta `node build-images.js`.
 
