@@ -56,17 +56,9 @@
     $$('.yr').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
     /* ---------- Cifras reales del catálogo ---------- */
-    function equiposCon(cat) {
-      return CAT.equipos.filter(function (e) {
-        return CAT.productos.some(function (p) { return p.eq === e.id && p.cat === cat; });
-      }).length;
-    }
     $$('[data-cuenta]').forEach(function (el) {
       var q = el.dataset.cuenta;
-      el.textContent = q === 'equipos' ? CAT.equipos.length
-        : q === 'equipos-retro' ? equiposCon('retro')
-        : q === 'equipos-shorts' ? equiposCon('shorts')
-        : q === 'retro' ? CAT.productos.filter(function (p) { return p.cat === 'retro'; }).length
+      el.textContent = q === 'retro' ? CAT.productos.filter(function (p) { return p.cat === 'retro'; }).length
         : q === 'shorts' ? CAT.productos.filter(function (p) { return p.cat === 'shorts'; }).length
         : CAT.productos.length;
     });
@@ -349,7 +341,20 @@
       montarGrilla(box, lista, cat);
     });
 
-    /* Al volver desde una ficha (index.html?equipo=<id>) se abre ese equipo. */
+    /* Tarjetas de categoría (portada): 4 escudos al azar entre los 10 equipos
+       con más modelos de esa categoría; cambian en cada carga. */
+    $$('[data-escudos]').forEach(function (box) {
+      var cat = box.dataset.escudos;
+      var elegidos = CAT.equipos
+        .filter(function (e) { return tieneEscudo(e.id) && modelosDe(e, cat).length > 0; })
+        .sort(function (a, b) { return modelosDe(b, cat).length - modelosDe(a, cat).length; })
+        .slice(0, 10)
+        .sort(function () { return 0.5 - Math.random(); })
+        .slice(0, 4);
+      box.innerHTML = elegidos.map(function (e) { return escudoImg(e.id, e.n, 64); }).join('');
+    });
+
+    /* Al volver desde una ficha (<categoría>.html?equipo=<id>) se abre ese equipo. */
     var equipoUrl = new URLSearchParams(location.search).get('equipo');
     if (equipoUrl) {
       var tarjetaUrl = $$('.tcard').filter(function (t) { return t.dataset.id === equipoUrl; })[0];

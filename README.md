@@ -28,9 +28,10 @@ Abre http://localhost:5260
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Portada: banda negra + escudos de equipos (selecciones y clubes, los de más modelos primero), lo más buscado, modalidades, destacados, confianza, redes |
+| `index.html` | Portada: banda negra + dos tarjetas de categoría (Retro y Shorts, con 4 escudos al azar cada una), lo más buscado, modalidades, destacados, confianza, redes |
 | `catalogo.html` | Catálogo completo con buscador, selector de equipo, filtros y "Ver más" |
-| `bajo-pedido.html` | Escoge un equipo y se despliegan sus camisetas |
+| `bajo-pedido.html` | Categoría Retro: banda negra y escudos de selecciones y clubes (los de más modelos primero); al tocar uno se despliegan sus camisetas |
+| `shorts.html` | Lo mismo para las pantalonetas |
 | `tallas.html` | Tabla de tallas orientativa y cómo medir |
 | `rastrear.html` | Formulario que abre WhatsApp con la consulta del pedido |
 | `p/<id>.html` | **Una ficha por producto** (205). Generadas desde el catálogo |
@@ -41,7 +42,7 @@ El catálogo, las grillas de equipos y las fichas **se generan solos** desde
 ### Ficha de producto
 
 Tocar un producto ya **no abre WhatsApp directamente**: lleva a su ficha, con el botón
-«Volver a <equipo>» (abre `index.html?equipo=<id>`, que despliega ese equipo), galería (frente
+«Volver a <equipo>» (abre `bajo-pedido.html?equipo=<id>` o `shorts.html?equipo=<id>` según la prenda, con ese equipo ya desplegado), galería (frente
 y espalda), nombre, selector de talla, detalles y modelos relacionados.
 
 El botón de WhatsApp **empieza apagado: pide escoger talla**. En las camisetas hay además

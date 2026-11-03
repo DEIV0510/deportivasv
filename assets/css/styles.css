@@ -204,7 +204,7 @@ h3{font-size:16px;font-weight:700;letter-spacing:-.005em;line-height:1.3;color:v
 .sec-hd-row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between}
 
 /* ---------- Portada: escoge tu equipo ---------- */
-.home .ticker{display:none}
+body:has(.portada) .ticker{display:none}
 .portada{background:var(--ink);color:#fff;padding:clamp(34px,6vw,72px) 0 clamp(28px,5vw,56px)}
 .portada .kicker{color:rgba(255,255,255,.6);margin-bottom:14px}
 .portada h1{
@@ -215,6 +215,30 @@ h3{font-size:16px;font-weight:700;letter-spacing:-.005em;line-height:1.3;color:v
 .equipos{padding-top:clamp(26px,4vw,48px)}
 .eq-tt{margin-bottom:18px}
 .tgrid + .eq-tt{margin-top:clamp(40px,6vw,68px)}
+
+/* ---------- Categorías (portada): 4 escudos al azar + nombre ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:640px){ .cgrid{grid-template-columns:repeat(2,minmax(0,300px));gap:16px} }
+.ccard{
+  --e:52px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:26px 12px 20px;text-align:center;
+  background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);
+  transition:transform .22s var(--ease),box-shadow .22s var(--ease);
+}
+@media (min-width:640px){ .ccard{--e:64px} }
+.ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.ccard-escudos{
+  display:grid;grid-template-columns:repeat(2,var(--e));gap:12px;margin-bottom:12px;
+  min-height:calc(var(--e) * 2 + 12px);
+}
+.ccard-escudos picture{display:block;width:var(--e);height:var(--e)}
+.ccard-escudos img{display:block;width:100%;height:100%;object-fit:contain}
+.ccard b{
+  font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;
+  font-size:clamp(22px,5.6vw,28px);letter-spacing:-.02em;line-height:1;color:var(--ink);
+}
+.ccard i{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- Tarjeta de producto ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}

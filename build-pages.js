@@ -159,79 +159,38 @@ const catalogo = `<section class="page-head">
 
 ${cta('¿NO VES TU EQUIPO?', 'Conseguimos referencias bajo pedido. Dinos equipo y temporada.', 'Hola, busco una referencia que no vi en el catálogo. ¿La pueden conseguir?')}`;
 
-/* ================= BAJO PEDIDO (por categoría: retro / shorts) =================
-   Misma estructura para las dos: solo cambian las palabras (camiseta/pantaloneta),
-   los data-cuenta y el data-cat que filtra los tgrid en app.js. */
+/* ================= PÁGINA DE CATEGORÍA (retro / shorts) =================
+   Se llega desde las tarjetas de la portada: banda negra y directo los escudos de
+   los equipos. data-cat filtra los tgrid en app.js; data-orden="populares" pone
+   primero a los equipos con más modelos. */
 function bajoPedidoPorCategoria(cat) {
   const cfg = cat === 'shorts' ? {
     kicker: 'SHORTS · BAJO PEDIDO',
-    leadIntro: 'Pantalonetas versión jugador por equipo y temporada',
-    prenda: 'pantaloneta', prendas: 'pantalonetas',
-    cCuenta: 'shorts', cEquipos: 'equipos-shorts',
-    tituloSecciones: 'SHORTS',
+    h1: 'Pantalonetas',
     ctaTexto: 'Pídenos cualquier pantaloneta y temporada. Si se consigue, la conseguimos.',
     ctaMensaje: 'Hola, quiero encargar una pantaloneta de un equipo que no está en la lista.'
   } : {
     kicker: 'RETRO · BAJO PEDIDO',
-    leadIntro: 'Camisetas clásicas por equipo y temporada',
-    prenda: 'camiseta', prendas: 'camisetas',
-    cCuenta: 'retro', cEquipos: 'equipos-retro',
-    tituloSecciones: 'RETRO',
+    h1: 'Camisetas retro',
     ctaTexto: 'Pídenos cualquier equipo y temporada. Si se consigue, lo conseguimos.',
     ctaMensaje: 'Hola, quiero encargar una camiseta de un equipo que no está en la lista.'
   };
 
-  return `<section class="page-head">
+  return `<section class="portada">
   <div class="wrap">
     <p class="kicker">${cfg.kicker}</p>
-    <h1>BAJO PEDIDO</h1>
-    <p class="lead">${cfg.leadIntro}: <b data-cuenta="${cfg.cCuenta}">…</b> modelos
-      de <b data-cuenta="${cfg.cEquipos}">…</b> equipos. Escoge el tuyo y se despliegan sus ${cfg.prendas}.</p>
+    <h1>${cfg.h1}</h1>
+    <p class="lead">Escoge tu equipo y pide por WhatsApp.</p>
   </div>
 </section>
 
-<section class="sec sec-grey">
+<section class="sec sec-grey equipos">
   <div class="wrap">
-    <header class="sec-hd reveal">
-      <p class="kicker">CÓMO FUNCIONA</p>
-      <h2>TRES PASOS</h2>
-    </header>
-    <div class="steps">
-      <article class="step reveal">
-        <h3>Escoge tu equipo</h3>
-        <p>Toca el equipo que buscas y se abre WhatsApp con el mensaje listo.</p>
-      </article>
-      <article class="step reveal">
-        <h3>Confirmamos</h3>
-        <p>Te decimos qué temporadas conseguimos, tallas, precio y tiempos.</p>
-      </article>
-      <article class="step reveal">
-        <h3>Haces el pedido</h3>
-        <p>Encargamos tu ${cfg.prenda} y te avisamos apenas llegue.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <h2 class="eq-tt">SELECCIONES</h2>
+    <div class="tgrid" data-equipos="seleccion" data-cat="${cat}" data-orden="populares"></div>
 
-<section class="sec">
-  <div class="wrap">
-    <header class="sec-hd reveal">
-      <p class="kicker">ESCOGE UN EQUIPO</p>
-      <h2>SELECCIONES ${cfg.tituloSecciones}</h2>
-      <p class="lead" style="margin-top:12px;max-width:56ch">Toca un equipo y se despliegan sus ${cfg.prendas}.</p>
-    </header>
-    <div class="tgrid" data-equipos="seleccion" data-cat="${cat}"></div>
-  </div>
-</section>
-
-<section class="sec sec-grey">
-  <div class="wrap">
-    <header class="sec-hd reveal">
-      <p class="kicker">ESCOGE UN EQUIPO</p>
-      <h2>CLUBES ${cfg.tituloSecciones}</h2>
-      <p class="lead" style="margin-top:12px;max-width:56ch">Toca un equipo y se despliegan sus ${cfg.prendas}.</p>
-    </header>
-    <div class="tgrid" data-equipos="club" data-cat="${cat}"></div>
+    <h2 class="eq-tt">CLUBES</h2>
+    <div class="tgrid" data-equipos="club" data-cat="${cat}" data-orden="populares"></div>
   </div>
 </section>
 
@@ -504,7 +463,7 @@ ${lista.map((o) => `      <article class="pcard reveal">
 
     const main = `<div class="volver">
   <div class="wrap">
-    <a class="volver-a" href="../index.html?equipo=${e.id}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Volver a ${esc(e.n)}</a>
+    <a class="volver-a" href="../${esShort(p) ? 'shorts' : 'bajo-pedido'}.html?equipo=${e.id}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Volver a ${esc(e.n)}</a>
   </div>
 </div>
 

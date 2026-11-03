@@ -64,7 +64,7 @@
 }
 </script>
 </head>
-<body class="home">
+<body>
 
 <div id="loader" role="status" aria-label="Cargando TiendaDeportivaSV">
   <div>
@@ -120,28 +120,35 @@
 
 <main id="main">
 
-<!-- ===== PORTADA: escoge tu equipo ===== -->
+<!-- ===== PORTADA: categorías ===== -->
 <section class="portada">
   <div class="wrap">
-    <p class="kicker">CAMISETAS RETRO · PANTALONETAS</p>
-    <h1>Escoge tu equipo</h1>
-    <p class="lead">Toca tu equipo, elige talla y pide por WhatsApp.</p>
+    <p class="kicker">CAMISETAS DE FÚTBOL</p>
+    <h1>¿Qué buscas?</h1>
+    <p class="lead">Elige una categoría, luego tu equipo y pide por WhatsApp.</p>
   </div>
 </section>
 
-<!-- ===== EQUIPOS ===== -->
-<section class="sec sec-grey equipos" id="equipos">
+<!-- ===== CATEGORÍAS ===== -->
+<section class="sec sec-grey equipos" id="categorias">
   <div class="wrap">
-    <h2 class="eq-tt">SELECCIONES</h2>
-    <div class="tgrid" data-equipos="seleccion" data-orden="populares"></div>
-
-    <h2 class="eq-tt">CLUBES</h2>
-    <div class="tgrid" data-equipos="club" data-orden="populares"></div>
+    <div class="cgrid">
+      <a class="ccard" href="bajo-pedido.html">
+        <span class="ccard-escudos" data-escudos="retro" aria-hidden="true"></span>
+        <b>Retro</b>
+        <i><span data-cuenta="retro">…</span> camisetas</i>
+      </a>
+      <a class="ccard" href="shorts.html">
+        <span class="ccard-escudos" data-escudos="shorts" aria-hidden="true"></span>
+        <b>Shorts</b>
+        <i><span data-cuenta="shorts">…</span> pantalonetas</i>
+      </a>
+    </div>
   </div>
 </section>
 
 <!-- ===== LO MÁS BUSCADO ===== -->
-<section class="sec sec-grey" id="mas-buscado">
+<section class="sec" id="mas-buscado">
   <div class="wrap">
     <header class="sec-hd sec-hd-row reveal">
       <div>
