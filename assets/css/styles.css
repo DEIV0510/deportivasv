@@ -222,7 +222,7 @@ body:has(.portada) .ticker{display:none}
 .ccard{
   --e:52px;
   display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:26px 12px 20px;text-align:center;
+  padding:26px 8px 20px;text-align:center;
   background:var(--white);border-radius:var(--r);box-shadow:var(--shadow);
   transition:transform .22s var(--ease),box-shadow .22s var(--ease);
 }
@@ -234,9 +234,17 @@ body:has(.portada) .ticker{display:none}
 }
 .ccard-escudos picture{display:block;width:var(--e);height:var(--e)}
 .ccard-escudos img{display:block;width:100%;height:100%;object-fit:contain}
+/* Categoría sin fotos todavía: silueta gris en el lugar de los escudos. */
+.ccard-icono{
+  display:grid;place-items:center;margin-bottom:12px;color:#c9c9d1;
+  width:calc(var(--e) * 2 + 12px);height:calc(var(--e) * 2 + 12px);
+}
+.ccard-icono svg{width:82%;height:82%}
 .ccard b{
+  display:flex;align-items:center;justify-content:center;min-height:2.1em;
   font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;
-  font-size:clamp(22px,5.6vw,28px);letter-spacing:-.02em;line-height:1;color:var(--ink);
+  font-size:clamp(16px,4.4vw,26px);letter-spacing:-.02em;line-height:1.05;color:var(--ink);
+  text-wrap:balance;
 }
 .ccard i{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 

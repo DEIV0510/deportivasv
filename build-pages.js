@@ -165,8 +165,8 @@ ${cta('¿NO VES TU EQUIPO?', 'Conseguimos referencias bajo pedido. Dinos equipo 
    primero a los equipos con más modelos. */
 function bajoPedidoPorCategoria(cat) {
   const cfg = cat === 'shorts' ? {
-    kicker: 'SHORTS · BAJO PEDIDO',
-    h1: 'Pantalonetas',
+    kicker: 'PANTALONETAS · VERSIÓN JUGADOR',
+    h1: 'Shorts Player',
     ctaTexto: 'Pídenos cualquier pantaloneta y temporada. Si se consigue, la conseguimos.',
     ctaMensaje: 'Hola, quiero encargar una pantaloneta de un equipo que no está en la lista.'
   } : {
