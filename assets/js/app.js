@@ -342,15 +342,21 @@
     });
 
     /* Tarjetas de categoría (portada): 4 escudos al azar entre los 10 equipos
-       con más modelos de esa categoría; cambian en cada carga. */
-    $$('[data-escudos]').forEach(function (box) {
+       con más modelos de esa categoría; cambian en cada carga y no se repite
+       ninguno entre tarjetas (la categoría más grande elige primero). */
+    var escudosUsados = {};
+    var totalDe = function (box) {
+      return CAT.productos.filter(function (p) { return p.cat === box.dataset.escudos; }).length;
+    };
+    $$('[data-escudos]').sort(function (a, b) { return totalDe(b) - totalDe(a); }).forEach(function (box) {
       var cat = box.dataset.escudos;
       var elegidos = CAT.equipos
-        .filter(function (e) { return tieneEscudo(e.id) && modelosDe(e, cat).length > 0; })
+        .filter(function (e) { return tieneEscudo(e.id) && !escudosUsados[e.id] && modelosDe(e, cat).length > 0; })
         .sort(function (a, b) { return modelosDe(b, cat).length - modelosDe(a, cat).length; })
         .slice(0, 10)
         .sort(function () { return 0.5 - Math.random(); })
         .slice(0, 4);
+      elegidos.forEach(function (e) { escudosUsados[e.id] = true; });
       box.innerHTML = elegidos.map(function (e) { return escudoImg(e.id, e.n, 64); }).join('');
     });
 
