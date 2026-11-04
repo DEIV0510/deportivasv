@@ -218,7 +218,8 @@ body:has(.portada) .ticker{display:none}
 
 /* ---------- Categorías (portada): 4 escudos al azar + nombre ---------- */
 .cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:640px){ .cgrid{grid-template-columns:repeat(2,minmax(0,300px));gap:16px} }
+@media (min-width:640px){ .cgrid{gap:16px} }
+@media (min-width:800px){ .cgrid{grid-template-columns:repeat(4,1fr)} }
 .ccard{
   --e:52px;
   display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -227,6 +228,7 @@ body:has(.portada) .ticker{display:none}
   transition:transform .22s var(--ease),box-shadow .22s var(--ease);
 }
 @media (min-width:640px){ .ccard{--e:64px} }
+@media (min-width:1100px){ .ccard{--e:72px} }
 .ccard:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
 .ccard-escudos{
   display:grid;grid-template-columns:repeat(2,var(--e));gap:12px;margin-bottom:12px;
@@ -243,10 +245,13 @@ body:has(.portada) .ticker{display:none}
 .ccard b{
   display:flex;align-items:center;justify-content:center;min-height:2.1em;
   font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;
-  font-size:clamp(16px,4.4vw,26px);letter-spacing:-.02em;line-height:1.05;color:var(--ink);
+  font-size:clamp(16px,4.4vw,24px);letter-spacing:-.02em;line-height:1.05;color:var(--ink);
   text-wrap:balance;
 }
 .ccard i{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* Con 4 en fila la tarjeta mide ~25vw - 32px: el título (la palabra más larga, "Entrenamiento")
+   se escala con ese ancho y no con el de la ventana. */
+@media (min-width:800px){ .ccard b{font-size:clamp(15px,calc((25vw - 48px) / 8.9),24px)} }
 
 /* ---------- Tarjeta de producto ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
