@@ -485,7 +485,7 @@ ${lista.map((o) => `      <article class="pcard reveal">
           ${TALLAS.map((t) => `<button type="button" class="talla" data-talla="${t}">${t}</button>`).join('\n          ')}
         </div>
       </div>
-${esShort(p) ? '' : `
+
       <div class="pdp-pers">
         <label class="pdp-check"><input type="checkbox" id="pers-on"><span>Personalizar nombre y dorsal</span></label>
         <div id="pers-campos" hidden>
@@ -496,7 +496,7 @@ ${esShort(p) ? '' : `
           <label class="pdp-confirma"><input type="checkbox" id="pers-ok"><span>Confirmo que revisé la ortografía del nombre y el número del dorsal. Entiendo que se imprimirán exactamente como los escribí.</span></label>
         </div>
       </div>
-`}
+
       <p class="pdp-ayuda" id="pdp-ayuda" aria-live="polite"></p>
 
       <a class="btn btn-wa btn-lg btn-block pdp-cta" id="pdp-pedir"

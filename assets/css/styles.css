@@ -581,7 +581,7 @@ td{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .talla:hover{border-color:var(--ink)}
 .talla.is-on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* Personalizar nombre y dorsal (solo camisetas) */
+/* Personalizar nombre y dorsal (todas las prendas) */
 .pdp-pers{margin-top:12px;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
 .pdp-check,.pdp-confirma{display:flex;gap:12px;cursor:pointer}
 .pdp-check{align-items:center;font-size:15px;font-weight:700;color:var(--ink)}

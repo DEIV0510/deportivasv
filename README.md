@@ -45,11 +45,12 @@ Tocar un producto ya **no abre WhatsApp directamente**: lleva a su ficha, con el
 «Volver a <equipo>» (abre `bajo-pedido.html?equipo=<id>` o `shorts.html?equipo=<id>` según la prenda, con ese equipo ya desplegado), galería (frente
 y espalda), nombre, selector de talla, detalles y modelos relacionados.
 
-El botón de WhatsApp **empieza apagado: pide escoger talla**. En las camisetas hay además
-«Personalizar nombre y dorsal» (opcional): se escriben, se confirma la ortografía y recién ahí
-se habilita; el mensaje lleva la talla y la personalización. Las pantalonetas no la muestran.
-La lógica está en `app.js` (sección «Ficha de producto») y la plantilla en `build-pages.js`.
-Si la tienda no ofrece personalización, se quita el bloque `.pdp-pers` de la plantilla.
+El botón de WhatsApp **empieza apagado: pide escoger talla**. Todas las fichas, de cualquier
+categoría (camisetas, pantalonetas y las que se sumen), traen además «Personalizar nombre y
+dorsal» (opcional): se escriben, se confirma la ortografía y recién ahí se habilita; el mensaje
+lleva la talla y la personalización. La lógica está en `app.js` (sección «Ficha de producto»)
+y la plantilla, única para todas las categorías, en `build-pages.js`.
+Si la tienda deja de ofrecer personalización, se quita el bloque `.pdp-pers` de la plantilla.
 
 Cada ficha es una página real: se puede compartir por WhatsApp o Instagram, el botón atrás
 funciona y Google la indexa (las 205 están en el `sitemap.xml`).

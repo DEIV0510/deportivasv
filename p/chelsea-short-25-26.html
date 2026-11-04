@@ -141,6 +141,17 @@
         </div>
       </div>
 
+      <div class="pdp-pers">
+        <label class="pdp-check"><input type="checkbox" id="pers-on"><span>Personalizar nombre y dorsal</span></label>
+        <div id="pers-campos" hidden>
+          <div class="pdp-campos">
+            <label>NOMBRE<input id="pers-nombre" type="text" maxlength="14" placeholder="EJ. OSCAR" autocomplete="off" spellcheck="false"></label>
+            <label>DORSAL<input id="pers-num" type="text" inputmode="numeric" maxlength="2" placeholder="EJ. 10" autocomplete="off"></label>
+          </div>
+          <label class="pdp-confirma"><input type="checkbox" id="pers-ok"><span>Confirmo que revisé la ortografía del nombre y el número del dorsal. Entiendo que se imprimirán exactamente como los escribí.</span></label>
+        </div>
+      </div>
+
       <p class="pdp-ayuda" id="pdp-ayuda" aria-live="polite"></p>
 
       <a class="btn btn-wa btn-lg btn-block pdp-cta" id="pdp-pedir"
