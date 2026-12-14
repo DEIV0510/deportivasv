@@ -728,13 +728,12 @@ td{color:var(--ink-2);font-variant-numeric:tabular-nums}
 }
 
 /* ---------- Marca de agua «Página en creación» ----------
-   Va sobre todas las páginas sin estorbar los toques. Borrar este bloque al lanzar. */
+   Repetida sobre todas las páginas, sin estorbar los toques. Borrar este bloque al lanzar.
+   El mosaico es un SVG con un solo rótulo girado; textLength evita que se corte según la fuente. */
 body::after{
-  content:"PÁGINA\A EN CREACIÓN";white-space:pre;
-  position:fixed;left:50%;top:50%;z-index:9999;
-  transform:translate(-50%,-50%) rotate(-30deg);
-  font-family:"Archivo Black","Arial Black",sans-serif;
-  font-size:clamp(34px,11vw,130px);line-height:1.1;text-align:center;
-  color:rgba(128,128,128,.3);
-  pointer-events:none;user-select:none;
+  content:"";
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='195' height='140' viewBox='0 0 195 140'%3E%3Ctext x='97.5' y='75' transform='rotate(-30 97.5 70)' text-anchor='middle' textLength='176' lengthAdjust='spacingAndGlyphs' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='15' fill='%23808080' fill-opacity='.3'%3EP%C3%81GINA EN CREACI%C3%93N%3C/text%3E%3C/svg%3E") repeat;
+  background-size:195px 140px;
 }
+@media (min-width:800px){ body::after{background-size:312px 224px} }
